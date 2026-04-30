@@ -1,3 +1,4 @@
+#!/bin/bash
 echo "🚀 Starting setup for ph command"
 
 if [ "${REMOTE:-false}" = true ]; then

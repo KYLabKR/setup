@@ -836,7 +836,33 @@ run_custom_command() {
 }
 
 if [[ $# -eq 0 ]]; then
+	cat << 'EOF'
+
+--- ph CLI help ---
+
+
+  $$\   $$\ $$\     $$\ $$\                $$\       
+  $$ | $$  |\$$\   $$  |$$ |               $$ |      
+  $$ |$$  /  \$$\ $$  / $$ |      $$$$$$\  $$$$$$$\  
+  $$$$$  /    \$$$$  /  $$ |      \____$$\ $$  __$$\ 
+  $$  $$<      \$$  /   $$ |      $$$$$$$ |$$ |  $$ |
+  $$ |\$$\      $$ |    $$ |     $$  __$$ |$$ |  $$ |
+  $$ | \$$\     $$ |    $$$$$$$$\\$$$$$$$ |$$$$$$$  |
+  \__|  \__|    \__|    \________|\_______|\_______/ 
+
+
+Usage: ph <command> [args]
+
+Custom commands:
+  sync ENV[/path]     지정된 경로의 환경변수를 .env로 출력
+  setenv              setenv.zsh 실행 (SCRIPT_DIR 기준)
+  sync-env            sync-env.zsh 실행 (SCRIPT_DIR 기준)
+  secrets export      dotenv 포맷으로 secrets export (placeholder 해석 포함)
+
+--- phase CLI help ---
+EOF
 	run_phase
+	exit 0
 fi
 
 run_custom_command "$@"
